@@ -1,13 +1,13 @@
 # Packaging request: NmcWeather (com.jzi5nj.nmcweather)
 
 <!-- Draft for https://gitlab.com/fdroid/rfp/-/issues/new -->
-<!-- Replace REPO_URL with the public repository URL before submitting. -->
+<!-- Replace https://github.com/jiangziheng1978/NmcWeather with the public repository URL before submitting. -->
 
 ## App information
 
 - **Name:** NmcWeather (NMC天气)
 - **Package ID:** com.jzi5nj.nmcweather
-- **Source code:** REPO_URL
+- **Source code:** https://github.com/jiangziheng1978/NmcWeather
 - **License:** MIT
 - **Current version:** 0.1.0 (versionCode 1), tag `v0.1.0`
 
@@ -50,11 +50,11 @@ Categories:
   - Weather
 License: MIT
 AuthorName: jzi5nj
-SourceCode: REPO_URL
-IssueTracker: REPO_URL/issues
+SourceCode: https://github.com/jiangziheng1978/NmcWeather
+IssueTracker: https://github.com/jiangziheng1978/NmcWeather/issues
 AutoName: NMC Weather
 RepoType: git
-Repo: REPO_URL.git
+Repo: https://github.com/jiangziheng1978/NmcWeather.git
 Builds:
   - versionName: 0.1.0
     versionCode: 1
