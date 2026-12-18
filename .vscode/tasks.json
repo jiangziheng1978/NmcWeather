@@ -1,0 +1,82 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "启动网页版",
+      "detail": "python3 web/server.py → http://localhost:8000/ (Ctrl+C 停止)",
+      "type": "shell",
+      "command": "python3",
+      "args": ["web/server.py"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "构建 release",
+      "detail": "assembleRelease → dist/app-release.apk (收藏初始种子: 南京/德州, 之后用户自管)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "./gradlew assembleRelease -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=3128 && mkdir -p dist && cp app/build/outputs/apk/release/app-release.apk dist/ && echo 'DONE: dist/app-release.apk'"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "JAVA_OPTS": "-Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=3128 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=3128"
+        }
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "adb: 安装 debug 版到手机",
+      "detail": "需手机开启 USB 调试并授权; 与 release 签名不同, 互装需先卸载",
+      "type": "shell",
+      "command": "${env:HOME}/Android/Sdk/platform-tools/adb",
+      "args": [
+        "install", "-r",
+        "${workspaceFolder}/app/build/outputs/apk/debug/app-debug.apk"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "adb: 安装 release 版到手机",
+      "detail": "dist/app-release.apk; 与 debug 签名不同, 需先卸载 debug",
+      "type": "shell",
+      "command": "${env:HOME}/Android/Sdk/platform-tools/adb",
+      "args": [
+        "install", "-r",
+        "${workspaceFolder}/dist/app-release.apk"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "adb: 查看手机日志(logcat)",
+      "detail": "实时日志, Ctrl+C 停止; 崩溃看 AndroidRuntime 标签",
+      "type": "shell",
+      "command": "${env:HOME}/Android/Sdk/platform-tools/adb",
+      "args": ["logcat", "-v", "time"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}

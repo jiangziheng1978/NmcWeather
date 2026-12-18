@@ -1,0 +1,15 @@
+NMC Weather fetches weather from the China Meteorological Administration public website (www.nmc.cn). No API key, no ads, no tracking, no proprietary dependencies.
+
+Features:
+* Current conditions: temperature, feels-like, humidity, wind, rain, sunrise/sunset, with weather icons
+* Weather alert banner when alerts are issued
+* 7-day forecast: day/night weather, temperature and wind; night clear/partly shows a moon icon
+* National precipitation forecast maps for the next 7 days: day chips, swipe left/right, tap for full screen
+* Favorite cities: add/remove yourself, one-tap switching; choice and favorites persisted locally
+* Province/city picker covering the whole country
+
+Data note: the endpoints are the public internal JSON endpoints of the NMC website, not an officially documented API; they may change without notice. Precipitation includes snow water equivalent.
+
+Privacy: only the network requests needed for weather data; no personal information is collected.
+
+Open source: MIT license.

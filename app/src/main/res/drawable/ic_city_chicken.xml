@@ -1,0 +1,31 @@
+<!-- Dezhou quick-city icon: braised chicken (paji), side profile with comb -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/qc_chicken"
+        android:pathData="M6,12.6 C6,10.6 8.4,9.8 10.6,10.1 C13.4,10.5 15.8,11.4 17.4,13.2 C17.9,11 19,9.2 20.8,8.2 C20.6,10 20.8,11.6 21.6,12.8 C22.2,12.2 22.7,11.4 23,10.6 C23.3,13.6 21.6,16.6 18,17.9 C14.2,19.2 8.6,18.8 6.9,16.7 C6.1,15.7 6,13.9 6,12.6 Z" />
+    <path
+        android:fillColor="@color/qc_chicken"
+        android:pathData="M5.1,7.2 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 Z" />
+    <path
+        android:fillColor="@color/qc_comb"
+        android:pathData="M5.6,5.2 L6.4,3.2 L7.4,4.6 L8.4,2.9 L9.4,4.6 L10.2,3.4 L10.6,5.4 Z" />
+    <path
+        android:fillColor="@color/qc_beak"
+        android:pathData="M5.2,6.6 L2.9,7.3 L5.2,8.2 Z" />
+    <path
+        android:fillColor="@color/qc_comb"
+        android:pathData="M5.5,9.9 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0 Z" />
+    <path
+        android:fillColor="@color/qc_eye"
+        android:pathData="M6.65,6.9 a0.55,0.55 0 1,0 1.1,0 a0.55,0.55 0 1,0 -1.1,0 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/qc_eye"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round"
+        android:pathData="M9.6,13.4 C11.6,12.4 14,12.6 15.6,13.8 C14,15.3 11.2,15.4 9.6,14.6" />
+</vector>

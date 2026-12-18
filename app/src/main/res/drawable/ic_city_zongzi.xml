@@ -1,0 +1,22 @@
+<!-- Huzhou quick-city icon: zongzi (leaf-wrapped rice dumpling) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/qc_zongzi"
+        android:pathData="M12,3.2 L20.6,17.6 C21.4,19 20.6,20.6 19,20.6 L5,20.6 C3.4,20.6 2.6,19 3.4,17.6 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/qc_string"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:pathData="M12,4.5 L12,20.6" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/qc_string"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:pathData="M6,15.8 L18,15.8" />
+</vector>

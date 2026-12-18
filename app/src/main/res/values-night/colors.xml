@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Quick-city icon inks stepped for the dark surface -->
+    <color name="qc_duck">#D28E05</color>
+    <color name="qc_chicken">#E76624</color>
+    <color name="qc_comb">#EB6263</color>
+    <color name="qc_beak">#D28E05</color>
+    <color name="qc_eye">#1E2126</color>
+    <color name="qc_zongzi">#6FBF5A</color>
+    <color name="qc_string">#D9C9A8</color>
+    <color name="qc_roller">#A1662F</color>
+    <color name="qc_paper">#C9B183</color>
+</resources>

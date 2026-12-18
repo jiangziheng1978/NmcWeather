@@ -1,0 +1,1 @@
+Weather from China Meteorological Administration public site: current, 7-day, rain maps

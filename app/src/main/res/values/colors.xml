@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#1E88E5</color>
+    <!-- Quick-city icon inks (light); night overrides in values-night -->
+    <color name="qc_duck">#C98A2E</color>
+    <color name="qc_chicken">#D2691E</color>
+    <color name="qc_comb">#E05252</color>
+    <color name="qc_beak">#F2A600</color>
+    <color name="qc_eye">#FFFFFF</color>
+    <color name="qc_zongzi">#4A8F3C</color>
+    <color name="qc_string">#F2E3C2</color>
+    <color name="qc_roller">#8A5A2B</color>
+    <color name="qc_paper">#E8D5A3</color>
+</resources>

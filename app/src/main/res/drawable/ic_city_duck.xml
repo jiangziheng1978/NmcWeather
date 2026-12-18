@@ -1,0 +1,25 @@
+<!-- Nanjing quick-city icon: osmanthus duck (guiya), side profile -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/qc_duck"
+        android:pathData="M5.5,12.2 C5.5,10.2 8,9.4 10.2,9.7 C13.2,10.1 16.2,11 18.4,13.4 C19.4,12.7 20.2,11.7 20.7,10.6 C21.4,13.4 20.1,16.4 16.6,17.8 C13.1,19.1 8.2,18.7 6.4,16.6 C5.6,15.6 5.5,13.6 5.5,12.2 Z" />
+    <path
+        android:fillColor="@color/qc_duck"
+        android:pathData="M4.3,7.6 a2.7,2.7 0 1,0 5.4,0 a2.7,2.7 0 1,0 -5.4,0 Z" />
+    <path
+        android:fillColor="@color/qc_duck"
+        android:pathData="M4.5,6.9 L2.1,7.5 L4.5,8.6 Z" />
+    <path
+        android:fillColor="@color/qc_eye"
+        android:pathData="M6.05,7.2 a0.55,0.55 0 1,0 1.1,0 a0.55,0.55 0 1,0 -1.1,0 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="@color/qc_eye"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round"
+        android:pathData="M9.2,13.2 C11.2,12.2 13.6,12.4 15.2,13.6 C13.6,15.1 10.8,15.2 9.2,14.4" />
+</vector>
