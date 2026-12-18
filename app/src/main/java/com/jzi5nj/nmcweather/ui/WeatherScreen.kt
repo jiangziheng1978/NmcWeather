@@ -253,9 +253,13 @@ private fun CurrentWeatherCard(weather: WeatherData) {
                 )
             }
             Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            // Two columns per row: four across wrapped values like "16:54".
+            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                 InfoColumn("降水", c.rain?.let { "%.1fmm".format(it) } ?: "--")
                 InfoColumn("风速", c.windSpeed?.let { "%.1fm/s".format(it) } ?: "--")
+            }
+            Spacer(Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                 InfoColumn("日出", c.sunrise?.takeLast(5) ?: "--")
                 InfoColumn("日落", c.sunset?.takeLast(5) ?: "--")
             }

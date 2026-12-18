@@ -44,7 +44,7 @@ documented API; precipitation includes snow water equivalent.
 - [x] No secrets in repo; signing material gitignored
 - [x] fastlane metadata (zh-CN + en-US) in repo
 - [x] Tagged releases for updates (AutoUpdate-friendly)
-- [ ] Screenshots in fastlane metadata (to be added from a real device)
+- [x] Screenshots in fastlane metadata (real device, zh-CN + en-US)
 - [ ] Reproducible builds (not yet configured; developer-signed APK offered)
 
 ## Build info

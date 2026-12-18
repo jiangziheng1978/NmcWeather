@@ -74,4 +74,4 @@ CurrentVersionCode: 1
 - [x] No anti-features expected (no ads/tracking/non-free deps)
 - [x] Builds from source with free tooling
 - [x] Tagged release for auto-update
-- [ ] Screenshots in fastlane metadata (to be added from a real device)
+- [x] Screenshots in fastlane metadata (real device, zh-CN + en-US)
