@@ -1,7 +1,7 @@
 # Packaging request: NmcWeather (com.jzi5nj.nmcweather)
 
 <!-- Draft for https://gitlab.com/fdroid/rfp/-/issues/new -->
-<!-- Replace https://github.com/jiangziheng1978/NmcWeather with the public repository URL before submitting. -->
+<!-- Repo URL already filled; review checklist at the bottom before submitting. -->
 
 ## App information
 

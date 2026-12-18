@@ -1,7 +1,6 @@
 # Draft metadata for submission to https://gitlab.com/fdroid/fdroiddata
 # (merge request adding metadata/com.jzi5nj.nmcweather.yml), or attach to an
-# RFP issue at https://gitlab.com/fdroid/rfp. Replace jiangziheng1978 with the public
-# repo owner before submitting.
+# RFP issue at https://gitlab.com/fdroid/rfp. Repo URLs are filled in.
 Categories:
   - Weather
 License: MIT
