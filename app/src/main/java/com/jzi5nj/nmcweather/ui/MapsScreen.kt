@@ -6,25 +6,18 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -45,6 +38,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -142,34 +136,26 @@ fun MapsDialog(state: MapsState, onClose: () -> Unit, onRetry: () -> Unit) {
                     }
 
                     else -> Column(Modifier.fillMaxSize()) {
-                        // Day selector: one large map at a time instead of thumbnails.
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(
+                        // Prev/next controls only; no date chips (user preference).
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            TextButton(
                                 onClick = { if (day > 0) day-- },
                                 enabled = day > 0,
-                            ) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "上一张")
-                            }
-                            LazyRow(
+                            ) { Text("‹ 上一张") }
+                            Text(
+                                "${day + 1} / ${state.maps.size}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center,
                                 modifier = Modifier.weight(1f),
-                                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            ) {
-                                items(state.maps, key = { it.day }) { m ->
-                                    val idx = state.maps.indexOf(m)
-                                    FilterChip(
-                                        selected = day == idx,
-                                        onClick = { day = idx },
-                                        label = { Text(m.date.ifEmpty { "第${m.day}天" }) },
-                                    )
-                                }
-                            }
-                            IconButton(
+                            )
+                            TextButton(
                                 onClick = { if (day < state.maps.lastIndex) day++ },
                                 enabled = day < state.maps.lastIndex,
-                            ) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "下一张")
-                            }
+                            ) { Text("下一张 ›") }
                         }
                         val sel = state.maps.getOrNull(day)
                         if (sel != null) {

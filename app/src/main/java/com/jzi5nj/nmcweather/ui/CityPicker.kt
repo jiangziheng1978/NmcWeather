@@ -63,7 +63,7 @@ fun CityPickerDialog(
                     modifier = Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
                 ) {
                     Text(
-                        "选择城市",
+                        if (state.addMode) "添加收藏城市" else "选择城市",
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f),
                     )

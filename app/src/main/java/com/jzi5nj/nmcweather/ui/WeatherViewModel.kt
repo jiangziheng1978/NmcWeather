@@ -33,6 +33,8 @@ data class CityPickerState(
     val selectedProvince: Province? = null,
     val cities: List<City> = emptyList(),
     val error: String? = null,
+    /** true = opened via "+": picking adds a favorite instead of switching. */
+    val addMode: Boolean = false,
 )
 
 /** A user-favorited city (code + display name); icon resolved from the catalog. */
@@ -85,14 +87,23 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Switch city and persist the choice. [name] non-null also favorites it. */
-    fun selectCity(code: String, name: String? = null) {
+    /** Switch city and persist the choice. Never touches favorites. */
+    fun selectCity(code: String) {
         cityCode = code
         _currentCity.value = code
         prefs.edit().putString(KEY_CITY_CODE, code).apply()
-        if (name != null) addFavorite(code, name)
         closeCityPicker()
         refresh()
+    }
+
+    /** Picker result: add-mode favorites the city, otherwise switches to it. */
+    fun onPickerCity(code: String, name: String) {
+        if (_picker.value.addMode) {
+            addFavorite(code, name)
+            closeCityPicker()
+        } else {
+            selectCity(code)
+        }
     }
 
     // ---- Favorite cities (user-managed) ---------------------------------------
@@ -139,8 +150,8 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---- City picker ---------------------------------------------------------
 
-    fun openCityPicker() {
-        _picker.value = CityPickerState(visible = true, loading = true)
+    fun openCityPicker(addMode: Boolean = false) {
+        _picker.value = CityPickerState(visible = true, loading = true, addMode = addMode)
         viewModelScope.launch {
             _picker.value = try {
                 _picker.value.copy(provinces = NmcApi.provinces(), loading = false)

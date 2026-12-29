@@ -18,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
@@ -27,12 +26,12 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -73,22 +72,25 @@ fun WeatherScreen(viewModel: WeatherViewModel) {
                 },
                 actions = {
                     TextButton(onClick = viewModel::openMaps) { Text("降水图") }
-                    IconButton(onClick = viewModel::refresh) {
-                        Icon(Icons.Default.Refresh, contentDescription = "刷新")
-                    }
                 },
                 )
                 QuickCityRow(viewModel)
             }
         },
     ) { padding ->
-        Box(
+        // Pull-to-refresh replaces the old refresh button.
+        PullToRefreshBox(
+            isRefreshing = state is UiState.Loading,
+            onRefresh = viewModel::refresh,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),
-            contentAlignment = Alignment.Center,
         ) {
-            when (val s = state) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
+            ) {
+                when (val s = state) {
                 UiState.Loading -> CircularProgressIndicator()
 
                 is UiState.Error -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -106,7 +108,9 @@ fun WeatherScreen(viewModel: WeatherViewModel) {
                     weather.current.alert?.let { AlertBanner(it) }
                     CurrentWeatherCard(weather)
                     if (weather.forecast.isNotEmpty()) ForecastSection(weather.forecast)
+                    if (weather.forecast.isNotEmpty()) TempChartCard(weather.forecast)
                     Spacer(Modifier.height(24.dp))
+                }
                 }
             }
         }
@@ -115,7 +119,7 @@ fun WeatherScreen(viewModel: WeatherViewModel) {
     CityPickerDialog(
         state = picker,
         onSelectProvince = viewModel::selectProvince,
-        onSelectCity = { city -> viewModel.selectCity(city.code, city.name) },
+        onSelectCity = { city -> viewModel.onPickerCity(city.code, city.name) },
         onDismiss = viewModel::closeCityPicker,
         onRetryProvinces = viewModel::openCityPicker,
     )
@@ -171,7 +175,7 @@ private fun QuickCityRow(viewModel: WeatherViewModel) {
             )
         }
         AssistChip(
-            onClick = { viewModel.openCityPicker() },
+            onClick = { viewModel.openCityPicker(addMode = true) },
             label = { Text("+") },
         )
     }
@@ -370,7 +374,7 @@ private fun fmtTemp(s: String): String =
 
 private val WEEKDAYS = arrayOf("周一", "周二", "周三", "周四", "周五", "周六", "周日")
 
-private fun dateLabel(date: String): String = try {
+internal fun dateLabel(date: String): String = try {
     val d = LocalDate.parse(date)
     if (d == LocalDate.now()) "今天" else "%02d-%02d".format(d.monthValue, d.dayOfMonth)
 } catch (e: Exception) {
