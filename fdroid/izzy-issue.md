@@ -10,7 +10,7 @@
 - **Source code:** https://github.com/jiangziheng1978/NmcWeather
 - **License:** MIT (OSI-approved)
 - **APK source:** GitHub Releases of the above repo (developer-signed),
-  release tag `v0.1.0`, asset `app-release.apk`
+  release tag `v0.2.0`, asset `app-release.apk`
 - **Category:** Weather
 - **Author:** jzi5nj (GitHub: jiangziheng1978)
 

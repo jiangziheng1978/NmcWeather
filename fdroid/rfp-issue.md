@@ -9,7 +9,7 @@
 - **Package ID:** com.jzi5nj.nmcweather
 - **Source code:** https://github.com/jiangziheng1978/NmcWeather
 - **License:** MIT
-- **Current version:** 0.1.0 (versionCode 1), tag `v0.1.0`
+- **Current version:** 0.2.0 (versionCode 2), tag `v0.2.0`
 
 ## Description
 
